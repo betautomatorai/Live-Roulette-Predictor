@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 295" role="img" aria-labelledby="t d">
+<title id="t">WheelLab experiment results</title><desc id="d">Fitted hit rate 63.77 percent versus 34.46 percent in a walk-forward test. Fair-wheel reference 32.43 percent.</desc>
+<rect width="960" height="295" rx="19" fill="#0d1d2a"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#eef6fc">
+<text x="36" y="41" font-size="15" fill="#70ead1" letter-spacing="3" font-weight="bold">WHEELLAB  /  RESEARCH</text>
+<text x="36" y="81" font-size="29" font-weight="bold">What changed when we hid the next result?</text>
+<g font-size="18"><text x="36" y="146">Historical fit</text><text x="36" y="208">Walk-forward</text></g>
+<g fill="#1e394a"><rect x="201" y="122" width="610" height="32" rx="5"/><rect x="201" y="184" width="610" height="32" rx="5"/></g>
+<rect x="201" y="122" width="555.7" height="32" rx="5" fill="#a1a9c9"/>
+<rect x="201" y="184" width="300.3" height="32" rx="5" fill="#57debf"/>
+<path d="M483.6 105V236" stroke="#ffc570" stroke-width="3" stroke-dasharray="6 4"/>
+<g font-size="23" font-weight="bold"><text x="834" y="146">63.77%</text><text x="834" y="208">34.46%</text></g>
+<text x="36" y="265" font-size="16" fill="#b8d0df">12 of 37 pockets</text><text x="483.6" y="265" text-anchor="middle" fill="#ffd596" font-size="16">32.43% fair-wheel reference</text>
+</g></svg>
