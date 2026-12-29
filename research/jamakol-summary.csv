@@ -1,0 +1,13 @@
+scope,model,width,calls,hits,pct,longestMiss,failedWindows,changes,helped,hurt
+all,history,12,819,269,32.84,16,60,27,0,0
+all,history,15,819,350,42.74,16,25,27,0,0
+all,arudam,12,819,272,33.21,19,64,59,8,5
+all,arudam,15,819,350,42.74,19,30,59,4,4
+all,threeSigns,12,819,272,33.21,16,64,47,13,10
+all,threeSigns,15,819,353,43.1,16,27,47,11,8
+last,history,12,250,85,34.0,12,19,0,0,0
+last,history,15,250,110,44.0,9,6,0,0,0
+last,arudam,12,250,85,34.0,12,19,0,0,0
+last,arudam,15,250,110,44.0,9,6,0,0,0
+last,threeSigns,12,250,85,34.0,12,19,0,0,0
+last,threeSigns,15,250,110,44.0,9,6,0,0,0

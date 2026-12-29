@@ -1,0 +1,49 @@
+sample,width,model,calls,hits,pct,peak,failed,windows,changes
+All,15,motion,819,343,41.88,14,21,789,785
+All,15,history,819,350,42.74,16,25,789,27
+All,15,clock,819,349,42.61,12,25,789,40
+All,15,panchang,819,357,43.59,16,25,789,20
+All,15,motionClock,819,341,41.64,17,25,789,746
+All,15,motionPanchang,819,340,41.51,17,25,789,744
+All,12,motion,819,273,33.33,17,38,789,785
+All,12,history,819,269,32.84,16,60,789,27
+All,12,clock,819,264,32.23,14,66,789,40
+All,12,panchang,819,273,33.33,16,60,789,20
+All,12,motionClock,819,275,33.58,17,46,789,746
+All,12,motionPanchang,819,275,33.58,17,46,789,744
+Exclude reviewed,15,motion,813,338,41.57,14,21,783,780
+Exclude reviewed,15,history,813,349,42.93,16,25,783,27
+Exclude reviewed,15,clock,813,348,42.8,12,25,783,40
+Exclude reviewed,15,panchang,813,356,43.79,16,25,783,20
+Exclude reviewed,15,motionClock,813,336,41.33,17,25,783,741
+Exclude reviewed,15,motionPanchang,813,335,41.21,17,25,783,739
+Exclude reviewed,12,motion,813,270,33.21,17,38,783,780
+Exclude reviewed,12,history,813,269,33.09,16,54,783,27
+Exclude reviewed,12,clock,813,264,32.47,14,60,783,40
+Exclude reviewed,12,panchang,813,273,33.58,16,54,783,20
+Exclude reviewed,12,motionClock,813,271,33.33,17,46,783,741
+Exclude reviewed,12,motionPanchang,813,271,33.33,17,46,783,739
+Away from boundaries,15,motion,796,331,41.58,14,20,766,764
+Away from boundaries,15,history,796,341,42.84,15,25,766,27
+Away from boundaries,15,clock,796,340,42.71,11,22,766,40
+Away from boundaries,15,panchang,796,348,43.72,15,22,766,20
+Away from boundaries,15,motionClock,796,330,41.46,17,24,766,727
+Away from boundaries,15,motionPanchang,796,329,41.33,17,24,766,725
+Away from boundaries,12,motion,796,265,33.29,17,38,766,764
+Away from boundaries,12,history,796,263,33.04,15,61,766,27
+Away from boundaries,12,clock,796,258,32.41,14,67,766,40
+Away from boundaries,12,panchang,796,267,33.54,15,61,766,20
+Away from boundaries,12,motionClock,796,265,33.29,17,44,766,727
+Away from boundaries,12,motionPanchang,796,265,33.29,17,44,766,725
+Last session frozen,15,motion,250,96,38.4,14,10,244,240
+Last session frozen,15,history,250,110,44.0,9,6,244,0
+Last session frozen,15,clock,250,110,44.0,9,6,244,0
+Last session frozen,15,panchang,250,110,44.0,9,6,244,0
+Last session frozen,15,motionClock,250,96,38.4,15,12,244,222
+Last session frozen,15,motionPanchang,250,97,38.8,15,12,244,222
+Last session frozen,12,motion,250,70,28.0,17,18,244,240
+Last session frozen,12,history,250,85,34.0,12,19,244,0
+Last session frozen,12,clock,250,85,34.0,12,19,244,0
+Last session frozen,12,panchang,250,85,34.0,12,19,244,0
+Last session frozen,12,motionClock,250,78,31.2,17,18,244,222
+Last session frozen,12,motionPanchang,250,78,31.2,17,18,244,222
