@@ -1,0 +1,94 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src http://127.0.0.1:*;img-src 'self';style-src 'unsafe-inline' 'self'"><title>WheelLab Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c161f;color:#ecf3fa;font:14px 'Segoe UI',sans-serif}header,section,footer{display:flex;align-items:center;gap:9px;padding:0 16px}header{height:53px;background:#14212e}section{height:41px;gap:16px}footer{position:fixed;bottom:0;height:36px;width:100%;font-size:12px;color:#aabecf}strong{color:#60e8ce;font-size:17px;letter-spacing:-.5px;margin-right:10px}button,input{border:1px solid #304453;color:#e6eff4;border-radius:7px;height:32px;background:#1b2b39;padding:0 11px;font:inherit}button{cursor:pointer}button:hover{background:#344b60}button:disabled{opacity:.45;cursor:default}input{flex:1;background:#0a151f;outline-color:#59e3c8;min-width:130px}#start{background:#55dcc0;font-weight:600;color:#0c1f24;min-width:87px}#start.running{background:#ffc281}#phase{font-weight:600;color:#6be8d0;flex:1}#ball{color:#60e8ce}#rotor{color:#ffc480}#note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}b{font-variant-numeric:tabular-nums}#ask,#trackers{height:26px;font-size:12px}
+</style>
+<link rel=stylesheet href="panel.css"><header><strong><img width="38" height="38" src="research.svg" alt=""><span>WheelLab<small>RESEARCH</small></span></strong><button id=back title=Back>←</button><button id=forward title=Forward>→</button><button id=reload title=Refresh>↻</button><input id=url placeholder="Enter table URL and press Enter" spellcheck=false><button id=go>Open</button><button id=sound>Muted</button><button id=start disabled>Start</button><button id=logs>Logs</button></header>
+<section><span id=phase>Open a table</span><span>Ball &nbsp;<b id=ball>—</b></span><span>Rotor &nbsp;<b id=rotor>—</b></span><span id=rounds>0 segments</span><span id=fps>— fps</span><button id="labToggle" aria-controls="labPane" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 1v13h13M4 10l3-4 3 2 4-6"/></svg> Research</button></section>
+<footer><div id="dealers">
+<b id="dealerStatus">Dealer</b>
+<input id="dealerName" aria-label="Dealer name or alias" maxlength="32" autocomplete="off" placeholder="Dealer alias" disabled>
+<button id="dealerSet" title="Start a new dealer shift now. Previous-spin estimates need five fresh pairs." disabled>Set dealer</button>
+<button id="dealerSame" title="Keep current shift and reset the check timer" hidden>Same</button></div><span id=note>Only this page is analyzed. Capture starts when you press Start.</span><button id=report>Report</button><button id=trackers disabled>Reload trackers</button><button id="compare" hidden></button><button id="aiSettings">Connect AI</button><button id=ask disabled>Ask Astra</button></footer>
+<aside id="forecastPane">
+<div class="row"><h2>Motion forecast</h2><span id="labQuality" class="tag">Experiment</span></div>
+<svg id="dial" viewBox="-180 -180 360 360" role="img" aria-label="Single-zero wheel, clockwise pocket order">
+<defs><radialGradient id="core"><stop stop-color="#192f3f"/><stop offset="1" stop-color="#101d29"/></radialGradient></defs>
+<circle r="165" stroke="#3c5364" fill="#08131d"/><circle r="160" stroke="#617786" stroke-width="4" pathLength="740" stroke-dasharray="1 4" fill="none"/>
+<circle r="111" fill="url(#core)" stroke="#395263"/>
+<g id="pockets"></g>
+<defs>
+<radialGradient id="ivory" cx=".3" cy=".25" r=".72"><stop stop-color="white"/><stop offset=".54" stop-color="#fffef2"/><stop offset="1" stop-color="#a5afb9"/></radialGradient>
+<linearGradient id="medal" x2=".3" y2="1"><stop stop-color="#fff5b6"/><stop offset=".45" stop-color="#edaf45"/><stop offset=".67" stop-color="#ffdd87"/><stop offset="1" stop-color="#b87121"/></linearGradient>
+</defs>
+<g id="liveBall" visibility="hidden"><circle r="11" fill="#07111b" opacity=".62"/><circle r="8" fill="url(#ivory)" stroke="#fff" stroke-width="1"/></g>
+<circle id="orbit" r="105" fill="none" stroke="#69edd0" stroke-width="2" stroke-dasharray="80 600"/>
+<g text-anchor="middle" fill="#f0f7fe"><text id="caption" y="-45">CENTRE</text><text id="center" y="23">–</text><text id="detail" y="58">Awaiting spin</text></g>
+<g id="award" text-anchor="middle">
+<circle r="101" fill="#102c30" stroke="url(#medal)" stroke-width="4"/>
+<circle r="93" stroke="#f2c673" stroke-width="2" stroke-dasharray="1 5" fill="none"/>
+<path d="M-27 -67 L-13 -58 0 -76 13 -58 27 -67 21 -46 H-21Z" fill="url(#medal)" stroke="#ffe9a5"/>
+<path d="M-20 -41H20" stroke="#edbc60" stroke-width="3"/>
+<text id="awardNumber" y="20" fill="#fff5cf" font-size="66" font-weight="750"></text>
+<path d="M-105 39L-78 36V61L-101 69L-94 53Z M105 39L78 36V61L101 69L94 53Z" fill="#b67a24"/>
+<path d="M-85 32Q0 24 85 32V59Q0 53 -85 59Z" stroke="#ffedac" fill="url(#medal)"/>
+<text id="awardName" y="49" font-size="17" font-weight="850" letter-spacing="1.6" fill="#332008"></text>
+<path d="M0 66L3 72 10 73 5 78 6 85 0 82 -6 85 -5 78 -10 73 -3 72Z" fill="#ffd879"/>
+</g>
+</svg>
+<div class="row eyebrow"><label for="width">Sector <select id="width" title="Pocket count for the next forecast"></select></label><span id="lockedWidth"></span><span id="segment">Standby</span></div>
+<div id="chips"></div>
+<div id="response" aria-live="polite"><div><div id="verdict">Waiting for data</div><div id="reason">No result yet</div></div><b id="actual">–</b></div>
+<div class="scoreLine" id="motionSummary"></div>
+<div id="miniSectors" title="Twelve pockets in separate groups of two to four. History totals describe past results. Live hits use the prior selection.">
+<div class="row"><b>Repeating sectors · 12</b><span id="miniSample">Waiting for grid</span></div>
+<div id="miniGroups"></div>
+<div id="miniOutcome" class="modelOutcome" aria-live="polite"></div>
+<div id="miniPrevious"></div>
+<div id="miniHistory">Browser history only</div>
+<div class="row"><span id="miniHits">Live trial</span><span id="miniRun"></span></div>
+</div>
+<div id="goalTrial" aria-live="polite" title="Frozen 180-step schedule. Only new verified results count. Scores persist across sessions.">
+<div class="row"><b>Goal · Max 2 misses</b><span id="goalStatus">Awaiting capture</span></div>
+<div id="goalNumbers">12 pockets · Forward trial</div>
+<div id="goalOutcome" class="modelOutcome"></div>
+<div class="row"><span id="goalHits">No results yet</span><span id="goalRun">Now – / Max –</span></div>
+<div class="row"><span id="goalLast">Waiting</span><span id="goalBreaks"></span></div>
+</div>
+<div id="liveAstraCard" aria-live="polite">
+<div class="row"><b id="liveAstraTitle">Astra Live</b><span id="liveAstraTiming">Standby</span></div>
+<div id="liveAstraNumbers">Waiting for capture</div>
+<div id="astraOutcome" hidden><b id="astraBadge"></b><span id="astraSpin"></span></div>
+<div id="astraScores" title="Session totals at the width used for each prediction. Unverified and late replies are excluded.">
+<span>Session</span><span>Hits</span><span>Miss</span><span>Rate</span><span>Run</span><span>Max</span>
+<b>On time</b><span id="timedHits"></span><span id="timedMiss"></span><span id="timedRate"></span><span id="timedRun"></span><b id="timedMax"></b>
+<b>Research</b><span id="studyHits"></span><span id="studyMiss"></span><span id="studyRate"></span><span id="studyRun"></span><b id="studyMax"></b>
+</div>
+</div>
+<div id="before" aria-live="polite"><div class="row"><strong id="priorCenter">-</strong><div><b>Previous-spin model</b><div id="priorInfo">Waiting for countdown</div></div><b id="priorScore"></b></div><div id="priorPicks"></div></div>
+<div class="scoreLine" id="priorSummary"></div>
+<div class="row eyebrow"><span>Motion session</span><span id="total">0 scored</span></div>
+<div class="stats"><div><b id="exact">0</b>Exact</div><div><b id="sector">0</b>Sector only</div><div><b id="miss">0</b>Miss</div><div><b id="other">0</b>Unscored</div></div>
+<div id="runs" title="Only scored forecasts count. Exact and sector hits reset the current run.">
+<div class="row eyebrow"><span>Consecutive misses</span><span>Now / Longest</span></div>
+<div class="row"><span>Motion</span><b id="motionRun">-</b><span>Previous spin</span><b id="priorRun">-</b></div></div>
+</aside>
+<div id="labPane" hidden>
+<div class="labHead">
+<div class="row"><h2>Spin research</h2><button id="labBack">Back to wheel</button></div>
+<div class="labTabs"><button data-lab="Models">Models</button><button data-lab="Tracking">Tracking</button><button data-lab="Dealers">Dealers</button></div>
+<div class="labFilters"><select id="labWindow" aria-label="Window size"><option value="0">All rounds</option><option value="10">Last 10</option><option value="25">Last 25</option><option value="50">Last 50</option><option value="100">Last 100</option></select>
+<select id="labScope" aria-label="Round filter"><option value="all">All verified</option><option value="matched">Four matched</option><option value="timed">Clock seen</option><option value="trials">Adaptive trials</option><option value="limited">Limited vs Math</option></select></div>
+<div class="labFilters"><select id="labView" aria-label="Camera view"><option value="">All views</option></select><select id="labShift" aria-label="Dealer shift"><option value="">All shifts</option></select></div>
+</div>
+<div id="labBody"></div></div>
+<main>
+<div id="astraBox" hidden>
+<div class="row"><b>Astra 6.3 Early</b><span id="astraTime"></span></div>
+<div class="row"><b id="astraCentre">–</b><span id="astraState">Waiting</span></div>
+<div id="astraSector" style="min-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+<div id="astraPair">Waiting for paired results</div>
+<div id="astraStats"></div><div id="astraLive" style="color:#76eed9;font-size:11px;line-height:14px"></div>
+</div>
+<div class="row"><h2>Speed history</h2><span class="legend">● &nbsp;Ball</span><span class="gold">● &nbsp;Rotor</span><span class="period">RPM &nbsp; / &nbsp; Last 30 seconds</span></div>
+<svg id="graph" aria-label="Ball and rotor speeds in revolutions per minute" role="img"><g id="grid"></g><path id="wheelPath" stroke="#ffc480"/><path id="ballPath" stroke="#63e8cf"/></svg>
+</main>

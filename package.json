@@ -1,0 +1,17 @@
+{
+  "name": "wheellab-research",
+  "version": "1.0.0",
+  "description": "Open-source roulette motion and reproducibility lab",
+  "license": "MIT",
+  "author": "WheelLab contributors",
+  "main": "browser.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win nsis portable --x64 --publish never",
+    "test": ".build\\python\\python.exe -m unittest discover -s engine -p test_*.py && node test_astra_card.cjs && node test_mini_card.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.0.12"
+  }
+}

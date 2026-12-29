@@ -1,0 +1,17 @@
+node_modules/
+.build/
+dist/
+.venv/
+**/__pycache__/
+*.pyc
+.env*
+*.log
+**/sessions/
+**/analysis/
+**/.wheel-control/
+*.sqlite*
+*.mp4
+*.webm
+*.pem
+*.pfx
+*.key

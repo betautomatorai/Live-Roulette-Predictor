@@ -1,0 +1,35 @@
+appId: org.wheellab.research
+productName: WheelLab
+electronDist: node_modules/electron/dist
+npmRebuild: false
+compression: normal
+files:
+  - browser.cjs
+  - toolbar.cjs
+  - toolbar.html
+  - welcome.html
+  - panel.css
+  - research.svg
+  - research.ico
+  - LICENSE
+extraResources:
+  - from: engine
+    to: engine
+    filter: ["*.py","!test_*.py","goal180.json","dealer-presence.onnx","dealer-presence-LICENSE.txt"]
+  - from: .build/python
+    to: runtime/python
+    filter: ["**/*","!**/__pycache__/**","!**/*.pyc","!Lib/site-packages/bin/**"]
+  - from: LICENSE
+    to: LICENSE-WheelLab.txt
+win:
+  icon: research.ico
+  signAndEditExecutable: false
+  target: [nsis, portable]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  artifactName: WheelLab-Setup-${version}-x64.exe
+portable:
+  artifactName: WheelLab-Portable-${version}-x64.exe
